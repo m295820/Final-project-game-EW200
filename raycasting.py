@@ -14,7 +14,7 @@ class Raycasting: #****inspired**** really big inspired, this is esentially the 
         for ray, values in enumerate(self.ray_casting_result):
             depth, proj_height, texture, offset = values
             
-            if proj_height < H:
+            if proj_height < H: #this ensures that it doesnt try to make the wall larger than the screen and tank performance
                 wall_column = self.textures[texture].subsurface(offset*(texture_size - scale), 0, scale, texture_size)
                 wall_column = pygame.transform.scale(wall_column,(scale, proj_height))
                 wall_pos = (ray*scale, half_h - proj_height//2)
@@ -28,10 +28,10 @@ class Raycasting: #****inspired**** really big inspired, this is esentially the 
             
             self.objects_to_render.append((depth, wall_column, wall_pos))
         
-    def ray_cast(self):
-        self.ray_casting_result = []
-        ox, oy = self.game.player.pos
-        x_map, y_map = self.game.player.map_pos
+    def ray_cast(self): #this is the ray casting method the source of terrible drama
+        self.ray_casting_result = [] 
+        ox, oy = self.game.player.pos #this is just the players location
+        x_map, y_map = self.game.player.map_pos #this is the players grid
         
         texture_vert, texture_hor = 1, 1
         
@@ -40,7 +40,7 @@ class Raycasting: #****inspired**** really big inspired, this is esentially the 
             sin_a = sin(ray_angle)
             cos_a = cos(ray_angle)
             
-            #horizontals
+            #horizontals this finds the horizontal collision of the ray on the 2d grid
             y_hor, dy = (y_map + 1, 1) if sin_a > 0 else (y_map - 1e-6, -1)
             
             depth_hor = (y_hor - oy) / sin_a
@@ -58,7 +58,7 @@ class Raycasting: #****inspired**** really big inspired, this is esentially the 
                 y_hor += dy
                 depth_hor += delta_depth
             
-            #verticles
+            #verticles this finds the verticle collision of the ray on the 2d grid
             x_vert, dx = (x_map + 1, 1) if cos_a > 0 else (x_map - 1e-6, -1)
             
             depth_vert = (x_vert - ox) / cos_a
