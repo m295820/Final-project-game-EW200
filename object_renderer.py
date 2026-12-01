@@ -9,7 +9,7 @@ class Objectrenderer: #****inspired****
         self.wall_textures = self.load_wall_textures()
         self.hrect = pygame.Rect(10, 10, 150, 20)
         
-    def draw(self):
+    def draw(self): #this is just a draw method that calls each item to be drawn so that in the "main" it can all be called at once
         self.draw_bg()
         self.render_game_objects()
         self.healthbar()
@@ -27,7 +27,7 @@ class Objectrenderer: #****inspired****
         pygame.draw.rect(self.screen, sky_color, (0, 0, W, half_h))
         
     def render_game_objects(self):
-        list_objects = sorted(self.game.raycasting.objects_to_render, key=lambda t: t[0], reverse=1)
+        list_objects = sorted(self.game.raycasting.objects_to_render, key=lambda t: t[0], reverse=1) #this sorts the walls/ things being rendered so that the further ones are blited first.
         for depth, image, pos in list_objects:
             self.screen.blit(image, pos)
     
