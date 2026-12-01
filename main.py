@@ -102,7 +102,7 @@ while run:
             run = 0
             pygame.quit()
         if e.type == pygame.KEYDOWN:
-            if e.key == pygame.K_SPACE:
+            if e.key == pygame.K_ESCAPE:
                 run = 0
 bg.fill((200,20,20))
 run = 1
@@ -119,6 +119,6 @@ while run:
             run = 0
             pygame.quit()
         if e.type == pygame.KEYDOWN:
-            if e.key == pygame.K_SPACE:
+            if e.key == pygame.K_ESCAPE:
                 run = 0
 pygame.quit()
